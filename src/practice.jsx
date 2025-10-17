@@ -2,6 +2,8 @@ import React from "react";
 import ReactDOM from "react-dom/client";
 import Header from "./components/Header";
 import Body from "./components/Body";
+import About from "./components/About";
+import { createBrowserRouter, RouterProvider } from "react-router-dom";
 
 // JSON Object for restaurant data
 
@@ -25,4 +27,14 @@ const AppLayout = () => {
 //   </div>
 // );
 const root = ReactDOM.createRoot(document.getElementById("root"));
-root.render(<AppLayout />);
+const approuter = createBrowserRouter([
+  {
+    path: "/",
+    element: <AppLayout />,
+  },
+  {
+    path: "/about",
+    element: <About />,
+  },
+]);
+root.render(<RouterProvider router={approuter} />);

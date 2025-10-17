@@ -1,8 +1,11 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { LOGO_URL } from "../utils/constants";
 
 const Header = () => {
   const [btnName, setbtnName] = useState("Login");
+  useEffect(() => {
+    console.log(" usdeffect Rendered");
+  }, [btnName]);
 
   return (
     <div className="header">
